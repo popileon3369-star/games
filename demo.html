@@ -125,12 +125,12 @@ button:hover:not(:disabled){box-shadow:0 1px 0 #ffffffcc inset,0 8px 16px -10px 
 select#wbLevel{width:100%;padding:8px 10px;border-radius:8px;border:1px solid #dce1d5;background:#fffdf7;font-size:12px;color:#344b47}
 @media(max-width:820px){.wb-grid{grid-template-columns:1fr}}
 </style><style>/* 双顾客模式 */
-body.duo-mode .intro,
+body.duo-mode #labPanel, body.duo-mode #designCard, body.duo-mode .intro,
 body.duo-mode #levelNav,
 body.duo-mode .game-layout,
 body.duo-mode #comparison,
 body.duo-mode .bottom-line { display: none !important; }
-body.duo-mode #duoTab { background: #fffdf6; box-shadow: 0 2px 4px #324a3810; }
+body.duo-mode #duoTab { color:#20323c;background: #fffdf6; box-shadow: 0 2px 4px #324a3810; }
 
 #duoPanel { padding: 8px 0 30px; }
 .duo-wrap { max-width: 1080px; margin: 0 auto; }
@@ -1756,7 +1756,7 @@ function checkEditor(){const l=readEditor(),errors=E.validate(l);if(errors.lengt
 function download(data,name){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 $('board').addEventListener('click',e=>{const source=e.target.closest('[data-source]'),empty=e.target.closest('[data-slot]');if(source){const [kind,i]=source.dataset.source.split('-');selectSource({kind,index:Number(i)});quickRelease();}else if(empty&&!busy&&state.status!=='won'){if(selected?.kind==='slot'){say('暂存货物只能直接装车。',true);return;}slot=Number(empty.dataset.slot);if(selected&&selected.kind==='lane'){const can=E.actions(level,state).some(a=>a.source.kind==='lane'&&a.source.index===selected.index&&a.dest==='store');if(can){route='store';release();return;}say('这件存不了：易碎品不能暂存，或者额度/空位不够。',true);return;}say('请先点击要暂存的队首货物，再点空位。');}else if(e.target.closest('[data-switch]')){if(level.swap)doSwap();else say('选择队首直接装车，或再点击空位暂存。');};});
 $('board').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const node=e.target.closest('[role="button"]');if(node){e.preventDefault();node.dispatchEvent(new MouseEvent('click',{bubbles:true}));}}});
-$('mobileSources').onclick=e=>{if(e.target.hasAttribute('data-free')){const node=$('board').querySelector('[data-slot="'+e.target.dataset.free+'"]');if(node)node.dispatchEvent(new MouseEvent('click',{bubbles:true}));return}if(e.target.hasAttribute('data-mobile-swap')){doSwap();return}const b=e.target.closest('[data-mobile-source]');if(b){const [kind,i]=b.dataset.mobileSource.split('-');selectSource({kind,index:Number(i)});quickRelease();}};$('levelNav').onclick=e=>{const b=e.target.closest('[data-level]');if(b&&!busy){const i=Number(b.dataset.level);showClass=true;start(E.LEVELS[i],i);if(lab)setLab(true);}};$('routeDeliver').onclick=()=>setRoute('deliver');$('routeStore').onclick=()=>setRoute('store');$('routeSwap').onclick=()=>doSwap();$('release').onclick=release;$('undo').onclick=undo;$('restart').onclick=()=>{log('restart');start(level,index,custom);};$('hint').onclick=hint;$('review').onclick=()=>{$('result').close();say('本单已完成。可以撤销复盘、重开优化，或从上方选择下一关。');};$('next').onclick=()=>{if(special()){launch(level.id==='lean');return}if(custom)start(level,index,true);else{const i=(index+1)%E.LEVELS.length;start(E.LEVELS[i],i);}};$('helpButton').onclick=()=>$('help').showModal();$('closeHelp').onclick=$('helpDone').onclick=()=>$('help').close();$('playTab').onclick=()=>setLab(false);$('labTab').onclick=()=>setLab(true);$('loadCurrent').onclick=loadEditor;
+$('mobileSources').onclick=e=>{if(e.target.hasAttribute('data-free')){const node=$('board').querySelector('[data-slot="'+e.target.dataset.free+'"]');if(node)node.dispatchEvent(new MouseEvent('click',{bubbles:true}));return}if(e.target.hasAttribute('data-mobile-swap')){doSwap();return}const b=e.target.closest('[data-mobile-source]');if(b){const [kind,i]=b.dataset.mobileSource.split('-');selectSource({kind,index:Number(i)});quickRelease();}};$('levelNav').onclick=e=>{const b=e.target.closest('[data-level]');if(b&&!busy){const i=Number(b.dataset.level);showClass=true;start(E.LEVELS[i],i);if(lab)setLab(true);}};$('routeDeliver').onclick=()=>setRoute('deliver');$('routeStore').onclick=()=>setRoute('store');$('routeSwap').onclick=()=>doSwap();$('release').onclick=release;$('undo').onclick=undo;$('restart').onclick=()=>{log('restart');start(level,index,custom);};$('hint').onclick=hint;$('review').onclick=()=>{$('result').close();say('本单已完成。可以撤销复盘、重开优化，或从上方选择下一关。');};$('next').onclick=()=>{if(special()){launch(level.id==='lean');return}if(custom)start(level,index,true);else{const i=(index+1)%E.LEVELS.length;start(E.LEVELS[i],i);}};$('helpButton').onclick=()=>$('help').showModal();$('closeHelp').onclick=$('helpDone').onclick=()=>$('help').close();$('playTab').onclick=()=>setLab(false);$('labTab').onclick=()=>{if(!lab)setLab(true);else $('labTab').classList.add('active')};$('loadCurrent').onclick=loadEditor;
 $('testCustom').onclick=()=>{if(busy){$('editorMessage').textContent='请等当前货物抵达后再切换关卡。';return;}const l=checkEditor();if(l){start(l,index,true);setLab(false);}};$('exportLevel').onclick=()=>{const l=checkEditor();if(l){download({format:'switchyard-level',version:1,level:l},'switchyard-level.json');toast('关卡配置已导出');}};$('importLevel').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>20000)throw new Error('文件不能超过 20 KB');const raw=JSON.parse(await file.text()),l=raw.level;if(raw.format!=='switchyard-level'||raw.version!==1||!l)throw new Error('不是受支持的关卡文件');const errors=E.validate(l);if(errors.length)throw new Error(errors.join('；'));if(!E.solve(l).found)throw new Error('导入关卡无解');setRules(l);$('editName').value=String(l.name||'导入关卡').slice(0,24);$('editA').value=l.lanes[0];$('editB').value=l.lanes[1];$('editOrder').value=l.order;$('editCapacity').value=l.capacity;checkEditor();}catch(err){$('editorMessage').textContent='导入失败：'+err.message;}e.target.value='';};
 $('exportRecords').onclick=()=>{log('export');download({format:'switchyard-playtest',version:1,exportedAt:new Date().toISOString(),note:'本页真实交互事件；不含个人身份信息。自动化测试运行不得冒充玩家数据。',events,runs},'switchyard-playtest-'+Date.now()+'.json');toast('试玩记录已导出');};
 document.addEventListener('keydown',e=>{if(busy||document.querySelector('dialog[open]')||$('help').open||$('result').open||e.target.closest('input,textarea,select,button,[role="button"]'))return;const k=e.key.toLowerCase();if(k==='1'||k==='2'){if(!coachInput('lane-'+(Number(k)-1)))return;selectSource({kind:'lane',index:Number(k)-1});quickRelease()}else if(k==='z')undo();});const entry24=Number(location.hash.match(/^#level(10|[1-9])$/)?.[1]||1)-1;start(E.LEVELS[entry24],entry24);
@@ -2419,6 +2419,7 @@ document.addEventListener('keydown',e=>{if(busy||document.querySelector('dialog[
   // 模式切换
   function enter() {
     document.body.classList.add('duo-mode');
+    for (const id of ['playTab','labTab','duoTab']) document.getElementById(id).classList.toggle('active',id==='duoTab');
     var panel = document.getElementById('duoPanel');
     if (panel) { panel.hidden = false; }
     build();
@@ -2426,6 +2427,7 @@ document.addEventListener('keydown',e=>{if(busy||document.querySelector('dialog[
   }
   function exit() {
     document.body.classList.remove('duo-mode');
+    document.getElementById('duoTab').classList.remove('active');
     var panel = document.getElementById('duoPanel');
     if (panel) panel.hidden = true;
   }
