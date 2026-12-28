@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>归刃 · 断潮台 | 动作版</title>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>归刃 · 断潮台</title>
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:none}body{background:#040d16;margin:0;display:grid;place-items:center;min-height:100dvh;color:#efdfbb;font-family:"Microsoft YaHei",sans-serif}main{position:relative;width:min(100vw,160dvh);aspect-ratio:1.6;overflow:hidden;container-type:inline-size}canvas{width:100%;height:100%;display:block;cursor:crosshair}button{font:inherit;color:inherit;background:#102331;border:1px solid #ab956866;cursor:pointer;padding:.53em 1.05em;letter-spacing:.05em}button:hover,button:focus-visible{background:#24484d;border-color:#d8bf8a}nav{display:flex;gap:.6cqw;position:absolute;right:2.4%;top:3%;font-size:1.08cqw}button.primary{background:#ebc88e;color:#15242c;font-weight:bold}button.primary:hover{background:#ffdfaa}
 #cover{position:absolute;inset:0;display:grid;place-items:center;background:#041019ad;backdrop-filter:blur(4px);font-size:1.23cqw}article{width:60%;padding:2.2cqw 3.1cqw;background:linear-gradient(133deg,#152e39f5,#091622fa);box-shadow:0 15px 80px #03090c88;border:1px solid #b3a47685;outline:1px solid #b3a47630;outline-offset:-.62cqw}h1{font:600 2.8cqw SimSun,serif;letter-spacing:.15em;margin:.65em 0;color:#fff1d2}small{color:#6fe3cb;letter-spacing:.24em}p{line-height:1.75;color:#c6d6d7;margin:.62em 0}strong{color:#f4d09c}footer{flex-wrap:wrap;display:flex;gap:.6em;margin-top:1.55em}label{display:flex;align-items:center;justify-content:space-between;line-height:2.2}input{width:46%;accent-color:#6ee4cf}input[type=checkbox]{width:auto}output{font-variant-numeric:tabular-nums;color:white}#start{position:absolute;bottom:11.6%;left:50%;transform:translateX(-50%);display:flex;white-space:nowrap;font-size:1.35cqw;gap:.65em}#start button{box-shadow:0 3px 12px #06171b99;padding:.68em 1.6em}
@@ -577,7 +577,7 @@ function titleArt(){
  let m=reduce?'收刀破势，留刀截锋':demo<1.4?'投刀，绕过盾面':demo<3.15?'别急着收，等他撞上刃线':demo<4.06?'截停！':demo<4.51?'收刀，穿背破势':'近身追斩，击退守将'
  txt(m,640,611,24,white,700,'Microsoft YaHei')
  for(let j of [-1,1])ln([[640+j*171,611],[640+j*237,611]],gold,1.6)
- txt('初次体验选「新手教学」　 ·　 对比两种打法选「进阶拆招」',640,751,16,'#c4d5d0',500)
+ txt('「新手教学」练投刀与召回　 ·　 「进阶拆招」对比收刀破势与留刀截停',640,751,16,'#c4d5d0',500)
 }
 function tail(){
  cutLine=cutLine.filter(v=>clock-v.time<.19)
@@ -658,7 +658,7 @@ function openPanel(kind){
  }else{
  title=over?(g.end==='win'?'试炼通过':'试炼未过'):'暂歇'
  tag=(g.lab?'练习场':'断潮台')+'　 /　 对战记录'
- h=stats+'<p>'+(s.traps&&s.flanks?'截停后，守将下一次绕线逼近。留意他靠近时的横扫。':s.split&&!s.heavy?'这局多次变招。下一局试试重斩击退，拉开距离截停冲锋。':!s.flank?'试试斜投后向落点反方向横移。盾朝着刃时，先用掌击卸盾。':s.damage>=80?'冲锋锁定后横向闪避。若要躲开横扫，向外退或在命中时闪身。':'蓄力最后 0.43 秒锁定朝向，此时横移可以避开突进。')+'</p>'
+ h=stats+'<p>'+(s.traps&&s.flanks?'你的刃线截停了冲锋，守将随后绕线逼近。下次可提前收刀，换个角度再投。':s.split&&!s.heavy?'这局用过二斩转投。下一局试试重斩击退，拉开距离截停冲锋。':!s.flank?'试试斜投后向落点反方向横移。盾朝着刃时，先用掌击卸盾。':s.damage>=80?'冲锋锁定后横向闪避。若要躲开横扫，向外退或在命中时闪身。':'蓄力最后 0.43 秒锁定朝向，此时横移可以避开突进。')+'</p>'
  }
  $('panel').innerHTML='<small>'+tag+'</small><h1>'+title+'</h1>'+h+'<footer>'+(!over?'<button class="primary" id="resume">'+(started?'继续':'返回')+'</button>':'')+'<button id="again" '+(over?'class="primary"':'')+'>'+(started?'重新挑战':'开始试炼')+'</button><button id="practice">'+(g.lab?'重置练习':'进入练习')+'</button>'+(started&&kind!=='help'?'<button id="guide">招式录</button>':'')+'</footer>'
  $('panel').querySelector('footer').insertAdjacentHTML('afterbegin','<button id="tutorial" class="primary">实操教学</button>')
